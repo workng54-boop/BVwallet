@@ -1,0 +1,929 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Your Voucher! | ভাউচার রিডিম করুন</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Theme Matching Uploaded Image */
+        body {
+            font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+            background-color: #9e0059;
+            background-image: radial-gradient(circle at 50% 35%, #b80068 0%, #8f0051 55%, #730041 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header & Primary Button Vibrant Pink-to-Orange Gradient */
+        .gradient-voucher {
+            background: linear-gradient(90deg, #ff1675 0%, #ff6b2b 55%, #ff9d1c 100%);
+        }
+
+        .gradient-btn {
+            background: linear-gradient(90deg, #ff1675 0%, #ff662e 60%, #ff9e1b 100%);
+            transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(255, 22, 117, 0.35);
+        }
+        .gradient-btn:active {
+            transform: translateY(0px);
+        }
+
+        /* Dashed Voucher Reward Box matching uploaded image */
+        .dashed-reward-box {
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffeedf 100%);
+            border: 3.5px dashed #ff2a78;
+            border-radius: 22px;
+            box-shadow: inset 0 2px 10px rgba(255, 22, 117, 0.08);
+        }
+
+        /* Floating Coins & Ribbons Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(6deg); }
+        }
+        @keyframes floatMedium {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(-8deg); }
+        }
+        @keyframes floatFast {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(10deg); }
+        }
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+
+        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+        .animate-float-medium { animation: floatMedium 4.8s ease-in-out infinite; }
+        .animate-float-fast { animation: floatFast 3.8s ease-in-out infinite; }
+        .animate-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+        /* Smooth view transition */
+        .view-fade {
+            animation: fadeInScale 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Custom scrollbar for history list */
+        .history-scroll::-webkit-scrollbar { width: 5px; }
+        .history-scroll::-webkit-scrollbar-track { background: #fdf2f8; border-radius: 10px; }
+        .history-scroll::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 10px; }
+
+        /* Confetti particle */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall 2.6s linear forwards;
+        }
+        @keyframes confettiFall {
+            to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center p-4 sm:p-6">
+
+    <!-- ======================== FLOATING DECORATIVE BACKGROUND ======================== -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        <!-- Top Left Big Golden Coin -->
+        <svg class="absolute -top-10 -left-10 w-44 h-44 sm:w-56 sm:h-56 animate-float-slow opacity-95" viewBox="0 0 120 120">
+            <ellipse cx="56" cy="58" rx="46" ry="38" fill="#d97706" transform="rotate(28 56 58)"/>
+            <ellipse cx="62" cy="52" rx="44" ry="36" fill="#fbbf24" stroke="#f59e0b" stroke-width="3" transform="rotate(28 62 52)"/>
+            <ellipse cx="62" cy="52" rx="34" ry="27" fill="none" stroke="#fef08a" stroke-width="3" transform="rotate(28 62 52)"/>
+        </svg>
+
+        <!-- Top Center-Left Small Coin -->
+        <svg class="absolute top-6 left-[34%] w-20 h-20 sm:w-24 sm:h-24 animate-float-fast opacity-95" viewBox="0 0 100 100">
+            <ellipse cx="48" cy="52" rx="28" ry="38" fill="#d97706" transform="rotate(20 48 52)"/>
+            <ellipse cx="54" cy="48" rx="26" ry="36" fill="#fcd34d" stroke="#f59e0b" stroke-width="3" transform="rotate(20 54 48)"/>
+            <ellipse cx="54" cy="48" rx="18" ry="27" fill="none" stroke="#fef9c3" stroke-width="2.5" transform="rotate(20 54 48)"/>
+        </svg>
+
+        <!-- Top Right Coin -->
+        <svg class="absolute top-2 -right-8 w-36 h-36 sm:w-44 sm:h-44 animate-float-medium opacity-95" viewBox="0 0 120 120">
+            <ellipse cx="56" cy="60" rx="34" ry="44" fill="#d97706" transform="rotate(35 56 60)"/>
+            <ellipse cx="63" cy="55" rx="32" ry="42" fill="#fbbf24" stroke="#f59e0b" stroke-width="3" transform="rotate(35 63 55)"/>
+            <ellipse cx="63" cy="55" rx="22" ry="32" fill="none" stroke="#fef08a" stroke-width="3" transform="rotate(35 63 55)"/>
+        </svg>
+
+        <!-- Bottom Left Coin -->
+        <svg class="absolute -bottom-8 -left-6 w-32 h-32 sm:w-40 sm:h-40 animate-float-medium opacity-95" viewBox="0 0 120 120">
+            <ellipse cx="58" cy="62" rx="34" ry="42" fill="#d97706" transform="rotate(-12 58 62)"/>
+            <ellipse cx="64" cy="56" rx="32" ry="40" fill="#fbbf24" stroke="#f59e0b" stroke-width="3" transform="rotate(-12 64 56)"/>
+            <ellipse cx="64" cy="56" rx="22" ry="30" fill="none" stroke="#fef08a" stroke-width="3" transform="rotate(-12 64 56)"/>
+        </svg>
+
+        <!-- Bottom Center-Left Coin -->
+        <svg class="absolute -bottom-14 left-[28%] w-36 h-36 sm:w-44 sm:h-44 animate-float-slow opacity-95" viewBox="0 0 120 120">
+            <ellipse cx="60" cy="60" rx="44" ry="32" fill="#d97706" transform="rotate(-24 60 60)"/>
+            <ellipse cx="62" cy="52" rx="42" ry="30" fill="#fcd34d" stroke="#f59e0b" stroke-width="3" transform="rotate(-24 62 52)"/>
+            <ellipse cx="62" cy="52" rx="30" ry="20" fill="none" stroke="#fef08a" stroke-width="3" transform="rotate(-24 62 52)"/>
+        </svg>
+
+        <!-- Bottom Right Coin -->
+        <svg class="absolute -bottom-10 right-4 w-36 h-36 sm:w-44 sm:h-44 animate-float-fast opacity-95" viewBox="0 0 120 120">
+            <ellipse cx="60" cy="60" rx="44" ry="28" fill="#d97706" transform="rotate(14 60 60)"/>
+            <ellipse cx="62" cy="52" rx="42" ry="26" fill="#fbbf24" stroke="#f59e0b" stroke-width="3" transform="rotate(14 62 52)"/>
+            <ellipse cx="62" cy="52" rx="32" ry="18" fill="none" stroke="#fef08a" stroke-width="2.5" transform="rotate(14 62 52)"/>
+        </svg>
+
+        <!-- Sparkles (Stars) -->
+        <svg class="absolute top-12 right-[26%] w-10 h-10 text-yellow-300 animate-twinkle" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.8 7.6L22.5 11l-7.7 2.4L12 21l-2.8-7.6L1.5 11l7.7-2.4L12 1z"/>
+        </svg>
+        <svg class="absolute top-4 right-[33%] w-6 h-6 text-yellow-200 animate-twinkle" style="animation-delay:0.6s" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.8 7.6L22.5 11l-7.7 2.4L12 21l-2.8-7.6L1.5 11l7.7-2.4L12 1z"/>
+        </svg>
+        <svg class="absolute top-24 right-[19%] w-7 h-7 text-yellow-300 animate-twinkle" style="animation-delay:1.1s" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.8 7.6L22.5 11l-7.7 2.4L12 21l-2.8-7.6L1.5 11l7.7-2.4L12 1z"/>
+        </svg>
+
+        <!-- Curved Yellow Ribbons -->
+        <svg class="absolute top-[28%] left-[4%] w-16 h-24 text-yellow-400 animate-float-fast opacity-90" viewBox="0 0 80 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M20 10 C55 15, 65 55, 30 65 C10 72, 18 45, 38 58 C55 70, 48 100, 28 112"/>
+        </svg>
+        <svg class="absolute bottom-[12%] left-[22%] w-14 h-20 text-yellow-300 animate-float-slow opacity-90" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M60 15 C30 20, 15 65, 38 80 C55 90, 62 60, 40 58 C25 56, 18 75, 12 88"/>
+        </svg>
+        <svg class="absolute bottom-[28%] right-[6%] w-16 h-20 text-yellow-400 animate-float-medium opacity-90" viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M65 18 C35 12, 18 52, 42 62 C60 70, 62 42, 44 45 C28 48, 22 72, 18 88"/>
+        </svg>
+    </div>
+
+    <!-- ======================== MAIN APP CONTAINER ======================== -->
+    <main class="relative z-10 w-full max-w-[460px] mx-auto">
+
+        <!-- Notification Toast (No alert() used!) -->
+        <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full shadow-2xl text-white font-medium text-sm flex items-center gap-2 transition-all duration-300">
+            <span id="toastIcon"></span>
+            <span id="toastMessage"></span>
+        </div>
+
+        <!-- ==================== PAGE 1: CODE ENTRY PAGE ==================== -->
+        <section id="page-1" class="view-fade bg-white rounded-[28px] shadow-[0_24px_60px_rgba(61,0,34,0.55)] overflow-hidden">
+            <!-- Header Bar -->
+            <div class="gradient-voucher px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h1 class="text-white text-xl sm:text-2xl font-bold tracking-tight leading-tight">Claim Your Voucher!</h1>
+                    <p class="text-pink-100 text-xs sm:text-sm font-medium mt-0.5">প্রোডাক্টের কোড দিন</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-white/25 flex items-center justify-center text-white text-lg">
+                    🎟️
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 sm:p-7">
+                <label for="voucherCodeInput" class="block text-gray-700 font-semibold text-sm mb-2">
+                    ভাউচার কোড (Voucher Code)
+                </label>
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="voucherCodeInput" 
+                        placeholder="যেমন: SGB100"
+                        autocomplete="off"
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-pink-200 bg-pink-50/40 text-gray-800 text-lg font-bold tracking-widest uppercase focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition"
+                    >
+                    <button type="button" onclick="clearCodeInput()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1 text-sm" title="মুছুন">✕</button>
+                </div>
+
+                <!-- Error message inline -->
+                <p id="page1Error" class="hidden text-red-600 text-xs sm:text-sm font-medium mt-2.5 flex items-center gap-1.5"></p>
+
+                <!-- Demo Code Chips -->
+                <div class="mt-4 bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                    <p class="text-[11px] font-semibold text-amber-800 uppercase tracking-wide mb-2">টেস্ট করার জন্য ডেমো কোড (ক্লিক করুন):</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="fillDemoCode('SGB100')" class="px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">SGB100 (₹100)</button>
+                        <button type="button" onclick="fillDemoCode('WIN50')" class="px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">WIN50 (₹50)</button>
+                        <button type="button" onclick="fillDemoCode('GIFT01')" class="px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">GIFT01 (Gift)</button>
+                    </div>
+                </div>
+
+                <!-- Primary Button -->
+                <button 
+                    type="button"
+                    id="btnVerifyCode"
+                    onclick="handleVerifyCode()"
+                    class="gradient-btn w-full mt-6 py-3.5 rounded-full text-white text-lg font-bold shadow-lg cursor-pointer"
+                >
+                    Claim (ক্লেম করুন)
+                </button>
+
+                <!-- Subtle Secondary Link -->
+                <div class="mt-5 text-center border-t border-gray-100 pt-4">
+                    <button 
+                        type="button" 
+                        onclick="openProfileLookup()" 
+                        class="text-pink-600 hover:text-pink-700 text-sm font-semibold underline underline-offset-4 transition"
+                    >
+                        আমার প্রোফাইল / ওয়ালেট দেখুন
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: SUBSCRIBER ID & REGISTRATION ==================== -->
+        <section id="page-2" class="hidden view-fade bg-white rounded-[28px] shadow-[0_24px_60px_rgba(61,0,34,0.55)] overflow-hidden">
+            <!-- Header Bar -->
+            <div class="gradient-voucher px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-white text-xl font-bold leading-tight">Subscriber Verification</h2>
+                    <p class="text-pink-100 text-xs sm:text-sm font-medium mt-0.5">সাবস্ক্রাইবার আইডি দিন</p>
+                </div>
+                <button type="button" onclick="goToPage(1)" class="w-9 h-9 rounded-full bg-white/30 hover:bg-white/45 flex items-center justify-center text-white font-bold transition" title="পেছনে যান">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-7">
+                <!-- Valid Code Badge (hidden when only looking up profile) -->
+                <div id="validCodeBadgeWrap" class="mb-5 flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-2.5">
+                    <span class="text-emerald-800 text-xs font-semibold">যাচাইকৃত কোড:</span>
+                    <span id="validCodeBadge" class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-sm font-bold tracking-wider">SGB100</span>
+                </div>
+
+                <!-- Numerical Subscriber ID Form -->
+                <div id="verifySubIdSection">
+                    <label for="subscriberIdInput" class="block text-gray-700 font-semibold text-sm mb-2">
+                        সাবস্ক্রাইবার আইডি (শুধুমাত্র সংখ্যা)
+                    </label>
+                    <input 
+                        type="number" 
+                        id="subscriberIdInput" 
+                        inputmode="numeric"
+                        placeholder="যেমন: 1001"
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-pink-200 bg-pink-50/40 text-gray-800 text-lg font-bold tracking-wider focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition"
+                    >
+                    <p class="text-[11px] text-gray-500 mt-1.5">ডেমো আইডি: <strong class="text-gray-700">1001</strong> (রহিম শেখ)</p>
+
+                    <p id="page2Error" class="hidden text-red-600 text-xs sm:text-sm font-medium mt-2.5"></p>
+
+                    <button 
+                        type="button" 
+                        onclick="handleVerifySubscriber()"
+                        class="gradient-btn w-full mt-5 py-3.5 rounded-full text-white text-base font-bold shadow-lg"
+                    >
+                        Proceed &amp; Verify (এগিয়ে যান)
+                    </button>
+
+                    <div class="relative my-5 flex items-center">
+                        <div class="flex-grow border-t border-gray-200"></div>
+                        <span class="mx-3 text-xs text-gray-400 font-medium">অথবা</span>
+                        <div class="flex-grow border-t border-gray-200"></div>
+                    </div>
+
+                    <button 
+                        type="button" 
+                        onclick="toggleCreateSubForm(true)"
+                        class="w-full py-3 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-bold border border-gray-200 transition"
+                    >
+                        Create Subscriber ID (নতুন সাবস্ক্রাইবার আইডি তৈরি করুন)
+                    </button>
+                </div>
+
+                <!-- Inline Create Subscriber Form -->
+                <div id="createSubFormSection" class="hidden bg-pink-50/60 border-2 border-pink-100 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-gray-800 font-bold text-base">নতুন সাবস্ক্রাইবার রেজিস্ট্রেশন</h3>
+                        <button type="button" onclick="toggleCreateSubForm(false)" class="text-xs text-pink-600 font-semibold hover:underline">বাতিল</button>
+                    </div>
+
+                    <label class="block text-gray-700 text-xs font-semibold mb-1">আপনার নাম *</label>
+                    <input type="text" id="newSubName" placeholder="পুরো নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm font-medium focus:outline-none focus:border-pink-500 mb-3">
+
+                    <label class="block text-gray-700 text-xs font-semibold mb-1">মোবাইল নম্বর (ঐচ্ছিক)</label>
+                    <input type="tel" id="newSubPhone" placeholder="10 সংখ্যার নম্বর" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm font-medium focus:outline-none focus:border-pink-500 mb-3">
+
+                    <p id="createSubError" class="hidden text-red-600 text-xs font-medium mb-2"></p>
+
+                    <button type="button" onclick="handleCreateSubscriber()" class="gradient-btn w-full py-3 rounded-full text-white text-sm font-bold shadow-md">
+                        আইডি তৈরি করুন ও এগিয়ে যান
+                    </button>
+                </div>
+
+                <!-- Created ID Success Display -->
+                <div id="createdSubSuccess" class="hidden text-center py-2">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-3">✓</div>
+                    <h3 class="text-gray-800 font-bold text-lg">সাবস্ক্রাইবার আইডি তৈরি হয়েছে!</h3>
+                    <p class="text-gray-500 text-xs mt-1">ভবিষ্যতের জন্য এই নম্বরটি মনে রাখুন:</p>
+                    <div class="my-4 py-3 px-6 inline-block rounded-2xl bg-pink-50 border-2 border-dashed border-pink-400">
+                        <span id="generatedSubIdText" class="text-3xl font-extrabold text-pink-600 tracking-wider">1002</span>
+                    </div>
+                    <button type="button" onclick="proceedAfterCreate()" class="gradient-btn w-full py-3.5 rounded-full text-white text-base font-bold shadow-lg">
+                        এখন এগিয়ে যান →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: CLAIM YOUR VOUCHER! (MATCHING UPLOADED IMAGE) ==================== -->
+        <section id="page-3" class="hidden view-fade bg-white rounded-[28px] shadow-[0_24px_60px_rgba(61,0,34,0.55)] overflow-hidden">
+            <!-- Vibrant Gradient Header Bar matching uploaded image -->
+            <div class="gradient-voucher px-6 sm:px-7 py-4 flex items-center justify-between">
+                <h2 class="text-white text-2xl font-bold tracking-tight">Claim Your Voucher!</h2>
+                <button 
+                    type="button" 
+                    onclick="goToPage(1)" 
+                    aria-label="Close"
+                    class="w-10 h-10 rounded-full bg-white/30 hover:bg-white/45 flex items-center justify-center text-white transition"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" viewBox="0 0 24 24">
+                        <path d="M6 6l12 12M18 6L6 18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- White Card Content -->
+            <div class="p-6 sm:p-8">
+                <!-- Exact Dashed Reward Section from uploaded image -->
+                <div class="dashed-reward-box w-full min-h-[168px] px-5 py-6 flex flex-col items-center justify-center text-center">
+                    <span id="rewardEmoji" class="text-4xl mb-2">🎁</span>
+                    <p id="rewardTitleText" class="text-2xl sm:text-3xl font-extrabold text-[#9e0059] leading-snug">
+                        ₹50 ভার্চুয়াল মানি
+                    </p>
+                    <p id="rewardSubtitleText" class="text-xs sm:text-sm font-semibold text-pink-700/80 mt-1.5">
+                        কোড: WIN50 • আপনার ওয়ালেটে যুক্ত হবে
+                    </p>
+                </div>
+
+                <!-- Two Side-by-Side Buttons exactly like uploaded image -->
+                <div class="grid grid-cols-2 gap-4 sm:gap-5 mt-7">
+                    <button 
+                        type="button" 
+                        onclick="handleSkipReward()"
+                        class="py-3.5 rounded-full bg-[#a6a6a6] hover:bg-[#949494] text-white text-lg font-bold shadow-md transition active:scale-95"
+                    >
+                        Skip
+                    </button>
+                    <button 
+                        type="button" 
+                        id="btnFinalClaim"
+                        onclick="handleFinalClaim()"
+                        class="gradient-btn py-3.5 rounded-full text-white text-lg font-bold shadow-md"
+                    >
+                        Claim
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: SUBSCRIBER PROFILE & WALLET ==================== -->
+        <section id="page-4" class="hidden view-fade bg-white rounded-[28px] shadow-[0_24px_60px_rgba(61,0,34,0.55)] overflow-hidden">
+            <!-- Header Bar -->
+            <div class="gradient-voucher px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-white text-xl font-bold leading-tight">আমার প্রোফাইল ও ওয়ালেট</h2>
+                    <p class="text-pink-100 text-xs font-medium mt-0.5">সাবস্ক্রাইবার আইডি: #<span id="profileSubId">1001</span></p>
+                </div>
+                <button type="button" onclick="goToPage(1)" class="px-3 py-1.5 rounded-full bg-white/25 hover:bg-white/40 text-white text-xs font-bold transition">
+                    হোম
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <!-- Subscriber Info -->
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center text-xl font-extrabold" id="profileAvatar">র</div>
+                    <div>
+                        <h3 id="profileSubName" class="text-gray-800 font-bold text-lg leading-tight">রহিম শেখ</h3>
+                        <p id="profileSubPhone" class="text-gray-500 text-xs"></p>
+                    </div>
+                </div>
+
+                <!-- Virtual Money Wallet Card -->
+                <div class="rounded-2xl p-5 text-white shadow-lg relative overflow-hidden" style="background: linear-gradient(125deg, #9e0059 0%, #e11d74 55%, #ff6b2b 100%);">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10"></div>
+                    <p class="text-pink-100 text-xs font-semibold uppercase tracking-wider">ভার্চুয়াল মানি ওয়ালেট ব্যালেন্স</p>
+                    <div class="flex items-baseline gap-1 mt-1">
+                        <span class="text-2xl font-bold">₹</span>
+                        <span id="walletBalanceText" class="text-4xl font-extrabold tracking-tight">0</span>
+                    </div>
+                    <p class="text-[11px] text-pink-100/90 mt-2">আপনার রিডিম করা সমস্ত টাকা এখানে নিরাপদে জমা থাকে</p>
+
+                    <!-- Prominent Pay Now Button inside Wallet Card -->
+                    <button 
+                        type="button" 
+                        onclick="togglePaymentDrawer(true)"
+                        class="mt-4 w-full py-2.5 rounded-xl bg-white text-[#9e0059] hover:bg-pink-50 font-bold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]"
+                    >
+                        <span>💸</span>
+                        <span>পেমেন্ট করুন (Pay Now)</span>
+                    </button>
+                </div>
+
+                <!-- Inline Payment Drawer (Matching Magenta/Pink/Orange Aesthetic) -->
+                <div id="paymentDrawer" class="hidden mt-4 p-4 rounded-2xl bg-pink-50/80 border-2 border-pink-200 shadow-inner">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-gray-800 font-bold text-sm flex items-center gap-1.5">
+                            <span>🛍️</span> ওয়ালেট থেকে পেমেন্ট করুন
+                        </h4>
+                        <button type="button" onclick="togglePaymentDrawer(false)" class="text-xs text-gray-500 hover:text-gray-700 font-semibold">✕ বন্ধ</button>
+                    </div>
+
+                    <label for="payAmountInput" class="block text-gray-700 text-xs font-semibold mb-1.5">টাকার পরিমাণ (₹) *</label>
+                    <input 
+                        type="number" 
+                        id="payAmountInput" 
+                        inputmode="numeric"
+                        min="1"
+                        placeholder="কত টাকা খরচ করবেন?"
+                        class="w-full px-3.5 py-2.5 rounded-xl border-2 border-pink-200 bg-white text-gray-800 text-base font-bold focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-100 transition"
+                    >
+
+                    <!-- Quick-Select Amount Chips -->
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <button type="button" onclick="setQuickPayAmount(10)" class="px-3 py-1 rounded-full bg-white border border-pink-300 text-[#9e0059] text-xs font-bold hover:bg-pink-100 transition">₹10</button>
+                        <button type="button" onclick="setQuickPayAmount(20)" class="px-3 py-1 rounded-full bg-white border border-pink-300 text-[#9e0059] text-xs font-bold hover:bg-pink-100 transition">₹20</button>
+                        <button type="button" onclick="setQuickPayAmount(50)" class="px-3 py-1 rounded-full bg-white border border-pink-300 text-[#9e0059] text-xs font-bold hover:bg-pink-100 transition">₹50</button>
+                        <button type="button" onclick="setQuickPayAmount('ALL')" class="px-3 py-1 rounded-full bg-pink-100 border border-pink-300 text-[#9e0059] text-xs font-bold hover:bg-pink-200 transition">পুরো ব্যালেন্স</button>
+                    </div>
+
+                    <label for="payNoteInput" class="block text-gray-700 text-xs font-semibold mt-3 mb-1">বিবরণ / দোকানের নাম (ঐচ্ছিক)</label>
+                    <input 
+                        type="text" 
+                        id="payNoteInput" 
+                        placeholder="যেমন: স্মার্ট গ্রাম বাজার / পণ্যের বিল"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-gray-700 text-sm font-medium focus:outline-none focus:border-pink-500 transition"
+                    >
+
+                    <p id="payErrorMsg" class="hidden text-red-600 text-xs font-semibold mt-2"></p>
+
+                    <div class="grid grid-cols-2 gap-2.5 mt-4">
+                        <button 
+                            type="button" 
+                            onclick="togglePaymentDrawer(false)"
+                            class="py-2.5 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold transition"
+                        >
+                            বাতিল (Cancel)
+                        </button>
+                        <button 
+                            type="button" 
+                            id="btnConfirmPay"
+                            onclick="handleConfirmPayment()"
+                            class="gradient-btn py-2.5 rounded-full text-white text-xs font-bold shadow-md"
+                        >
+                            কনফার্ম পেমেন্ট
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Last 30 Days History -->
+                <div class="mt-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="text-gray-800 font-bold text-sm">রিডিম হিস্ট্রি</h4>
+                        <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 text-[11px] font-semibold">সর্বোচ্চ ১ মাস (৩০ দিন)</span>
+                    </div>
+
+                    <div id="historyList" class="history-scroll max-h-[210px] overflow-y-auto space-y-2.5 pr-1">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button 
+                    type="button" 
+                    onclick="goToPage(1)"
+                    class="gradient-btn w-full mt-5 py-3.5 rounded-full text-white text-base font-bold shadow-lg"
+                >
+                    নতুন কোড রিডিম করুন
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================== JAVASCRIPT LOGIC & GOOGLE SHEET BRIDGE ======================== -->
+    <script>
+        /**
+         * ======================================================================
+         * GOOGLE SHEETS APPS SCRIPT CONFIGURATION
+         * আসল গুগল শিট যুক্ত করতে চাইলে নিচে আপনার Apps Script Web App URL দিন।
+         * খালি রাখলে ("") এটি বিল্ট-ইন localStorage ডেমো ডেটাবেসে কাজ করবে।
+         * ======================================================================
+         */
+        const APPS_SCRIPT_URL = ""; // e.g., "https://script.google.com/macros/s/AKfycb.../exec"
+
+        const DB_KEY = "voucher_app_mock_gsheet_v1";
+
+        // Initial Mock Google Sheet Data
+        function getDefaultDB() {
+            const now = Date.now();
+            const day = 24 * 60 * 60 * 1000;
+            return {
+                codes: {
+                    "SGB100": { code: "SGB100", type: "MONEY", amount: 100, label: "₹100 ভার্চুয়াল মানি", used: false },
+                    "WIN50":  { code: "WIN50",  type: "MONEY", amount: 50,  label: "₹50 ভার্চুয়াল মানি",  used: false },
+                    "GIFT01": { code: "GIFT01", type: "ITEM",  amount: 0,   label: "একটি স্পেশাল গিফট আইটেম!", used: false },
+                    "LUCKY20":{ code: "LUCKY20",type: "MONEY", amount: 20,  label: "₹20 ভার্চুয়াল মানি",  used: false }
+                },
+                subscribers: {
+                    "1001": { id: "1001", name: "রহিম শেখ", phone: "9876543210", wallet: 100 }
+                },
+                history: [
+                    {
+                        subId: "1001",
+                        code: "WELCOME100",
+                        type: "MONEY",
+                        amount: 100,
+                        label: "₹100 ভার্চুয়াল মানি",
+                        timestamp: now - (5 * day) // 5 days ago (visible)
+                    },
+                    {
+                        subId: "1001",
+                        code: "OLDGIFT",
+                        type: "ITEM",
+                        amount: 0,
+                        label: "পুরনো গিফট আইটেম",
+                        timestamp: now - (40 * day) // 40 days ago (auto-filtered out > 30 days)
+                    }
+                ]
+            };
+        }
+
+        // Load/Save DB in localStorage
+        function loadDB() {
+            try {
+                const raw = localStorage.getItem(DB_KEY);
+                if (!raw) {
+                    const seed = getDefaultDB();
+                    localStorage.setItem(DB_KEY, JSON.stringify(seed));
+                    return seed;
+                }
+                return JSON.parse(raw);
+            } catch (e) {
+                return getDefaultDB();
+            }
+        }
+
+        function saveDB(db) {
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(db));
+            } catch (e) {
+                showToast("ডেটা সেভ করতে সমস্যা হয়েছে", "error");
+            }
+        }
+
+        // App State
+        let state = {
+            currentCode: null,      // Object of validated code
+            currentSubId: null,     // String ID of verified subscriber
+            isProfileOnly: false    // True when user clicks "আমার প্রোফাইল / ওয়ালেট দেখুন"
+        };
+
+        // Toast Helper (Never uses alert())
+        let toastTimer = null;
+        function showToast(msg, type = "success") {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMessage");
+            const toastIcon = document.getElementById("toastIcon");
+
+            toastMsg.textContent = msg;
+            toast.className = "fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full shadow-2xl text-white font-medium text-sm flex items-center gap-2 transition-all duration-300";
+
+            if (type === "error") {
+                toast.classList.add("bg-red-600");
+                toastIcon.textContent = "⚠️";
+            } else {
+                toast.classList.add("bg-emerald-600");
+                toastIcon.textContent = "🎉";
+            }
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3200);
+        }
+
+        // Confetti Celebration Effect
+        function launchConfetti() {
+            const colors = ["#ff1675", "#ff9e1b", "#fde047", "#34d399", "#ffffff"];
+            for (let i = 0; i < 40; i++) {
+                const el = document.createElement("div");
+                el.className = "confetti";
+                el.style.left = Math.random() * 100 + "vw";
+                el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDelay = (Math.random() * 0.6) + "s";
+                el.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+        }
+
+        // Navigation Helper
+        function goToPage(pageNum) {
+            [1, 2, 3, 4].forEach(n => {
+                const el = document.getElementById(`page-${n}`);
+                if (n === pageNum) {
+                    el.classList.remove("hidden");
+                    el.classList.remove("view-fade");
+                    void el.offsetWidth; // trigger reflow for smooth animation
+                    el.classList.add("view-fade");
+                } else {
+                    el.classList.add("hidden");
+                }
+            });
+
+            if (pageNum === 1) {
+                state.isProfileOnly = false;
+                document.getElementById("page1Error").classList.add("hidden");
+            }
+        }
+
+        // Page 1 Helpers
+        function fillDemoCode(code) {
+            document.getElementById("voucherCodeInput").value = code;
+            document.getElementById("page1Error").classList.add("hidden");
+        }
+
+        function clearCodeInput() {
+            document.getElementById("voucherCodeInput").value = "";
+            document.getElementById("page1Error").classList.add("hidden");
+            document.getElementById("voucherCodeInput").focus();
+        }
+
+        function openProfileLookup() {
+            state.isProfileOnly = true;
+            state.currentCode = null;
+            document.getElementById("validCodeBadgeWrap").classList.add("hidden");
+            document.getElementById("page2Error").classList.add("hidden");
+            toggleCreateSubForm(false);
+            document.getElementById("createdSubSuccess").classList.add("hidden");
+            document.getElementById("verifySubIdSection").classList.remove("hidden");
+            goToPage(2);
+        }
+
+        async function handleVerifyCode() {
+            const input = document.getElementById("voucherCodeInput");
+            const errEl = document.getElementById("page1Error");
+            const code = input.value.trim().toUpperCase();
+
+            if (!code) {
+                errEl.textContent = "অনুগ্রহ করে একটি ভাউচার কোড লিখুন।";
+                errEl.classList.remove("hidden");
+                return;
+            }
+
+            // Optional real Google Sheets hook
+            if (APPS_SCRIPT_URL) {
+                try {
+                    const res = await fetch(`${APPS_SCRIPT_URL}?action=checkCode&code=${encodeURIComponent(code)}`);
+                    const data = await res.json();
+                    if (!data.valid) {
+                        errEl.textContent = data.message || "অবৈধ বা ব্যবহৃত কোড!";
+                        errEl.classList.remove("hidden");
+                        return;
+                    }
+                    state.currentCode = data.reward;
+                } catch (e) {
+                    showToast("Google Sheet সার্ভারে সংযোগ করা যায়নি", "error");
+                    return;
+                }
+            } else {
+                const db = loadDB();
+                const found = db.codes[code];
+                if (!found) {
+                    errEl.textContent = "ভুল কোড! অনুগ্রহ করে সঠিক কোড দিন (যেমন: SGB100)।";
+                    errEl.classList.remove("hidden");
+                    return;
+                }
+                if (found.used) {
+                    errEl.textContent = "এই কোডটি ইতিমধ্যেই ব্যবহার করা হয়ে গেছে!";
+                    errEl.classList.remove("hidden");
+                    return;
+                }
+                state.currentCode = { ...found };
+            }
+
+            errEl.classList.add("hidden");
+            state.isProfileOnly = false;
+            document.getElementById("validCodeBadge").textContent = state.currentCode.code;
+            document.getElementById("validCodeBadgeWrap").classList.remove("hidden");
+            document.getElementById("page2Error").classList.add("hidden");
+            toggleCreateSubForm(false);
+            document.getElementById("createdSubSuccess").classList.add("hidden");
+            document.getElementById("verifySubIdSection").classList.remove("hidden");
+            goToPage(2);
+        }
+
+        // Page 2 Helpers
+        function toggleCreateSubForm(show) {
+            document.getElementById("verifySubIdSection").classList.toggle("hidden", show);
+            document.getElementById("createSubFormSection").classList.toggle("hidden", !show);
+            document.getElementById("createSubError").classList.add("hidden");
+        }
+
+        function handleVerifySubscriber() {
+            const subId = document.getElementById("subscriberIdInput").value.trim();
+            const errEl = document.getElementById("page2Error");
+
+            if (!subId) {
+                errEl.textContent = "আপনার নিউমেরিক্যাল সাবস্ক্রাইবার আইডি দিন।";
+                errEl.classList.remove("hidden");
+                return;
+            }
+
+            const db = loadDB();
+        // Page 4: Payment / Spend Wallet Money Helpers
+        function togglePaymentDrawer(show) {
+            const drawer = document.getElementById("paymentDrawer");
+            const errEl = document.getElementById("payErrorMsg");
+            errEl.classList.add("hidden");
+            if (show) {
+                drawer.classList.remove("hidden");
+                document.getElementById("payAmountInput").value = "";
+                document.getElementById("payNoteInput").value = "";
+                document.getElementById("payAmountInput").focus();
+            } else {
+                drawer.classList.add("hidden");
+            }
+        }
+
+        function setQuickPayAmount(val) {
+            const db = loadDB();
+            const sub = db.subscribers[state.currentSubId];
+            if (!sub) return;
+            const input = document.getElementById("payAmountInput");
+            input.value = val === "ALL" ? Number(sub.wallet || 0) : val;
+            document.getElementById("payErrorMsg").classList.add("hidden");
+        }
+
+        async function handleConfirmPayment() {
+            const subId = state.currentSubId;
+            if (!subId) return;
+
+            const amountRaw = document.getElementById("payAmountInput").value.trim();
+            const amount = Number(amountRaw);
+            const note = document.getElementById("payNoteInput").value.trim() || "দোকানে পণ্যের বিল পেমেন্ট";
+            const errEl = document.getElementById("payErrorMsg");
+
+            const db = loadDB();
+            const sub = db.subscribers[subId];
+            const currentBalance = Number(sub.wallet || 0);
+
+            if (!amountRaw || isNaN(amount) || amount <= 0) {
+                errEl.textContent = "অনুগ্রহ করে ০-এর বেশি সঠিক টাকার পরিমাণ লিখুন।";
+                errEl.classList.remove("hidden");
+                return;
+            }
+            if (amount > currentBalance) {
+                errEl.textContent = `পর্যাপ্ত ব্যালেন্স নেই! আপনার ওয়ালেটে আছে ₹${currentBalance}।`;
+                errEl.classList.remove("hidden");
+                return;
+            }
+
+            errEl.classList.add("hidden");
+            const txnId = "PAY" + Math.floor(100000 + Math.random() * 900000);
+
+            // Optional real Google Sheets hook for Payment Deduction
+            if (APPS_SCRIPT_URL) {
+                try {
+                    const res = await fetch(APPS_SCRIPT_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            action: "pay",
+                            subscriberId: subId,
+                            amount: amount,
+                            note: note,
+                            txnId: txnId
+                        })
+                    });
+                    const data = await res.json();
+                    if (!data.success) {
+                        errEl.textContent = data.message || "পেমেন্ট সম্পন্ন করা যায়নি!";
+                        errEl.classList.remove("hidden");
+                        return;
+                    }
+                } catch (e) {
+                    showToast("Google Sheet সার্ভারে সংযোগ করা যায়নি", "error");
+                    return;
+                }
+            }
+
+            // Deduct from local wallet & save debit transaction
+            sub.wallet = currentBalance - amount;
+            db.history.unshift({
+                subId: subId,
+                code: txnId,
+                type: "debit",
+                amount: amount,
+                label: note,
+                timestamp: Date.now()
+            });
+
+            saveDB(db);
+            togglePaymentDrawer(false);
+            renderProfilePage(subId);
+            showToast(`₹${amount} পেমেন্ট সফল! (ID: ${txnId}) • নতুন ব্যালেন্স: ₹${sub.wallet}`);
+        }
+
+        // Page 4: Render Profile & Last 30 Days History
+        function renderProfilePage(subId) {
+            const db = loadDB();
+            const sub = db.subscribers[subId];
+            if (!sub) return;
+
+            document.getElementById("profileSubId").textContent = sub.id;
+            document.getElementById("profileSubName").textContent = sub.name;
+            document.getElementById("profileSubPhone").textContent = sub.phone ? `মোবাইল: ${sub.phone}` : "ভেরিফায়েড সাবস্ক্রাইবার";
+            document.getElementById("profileAvatar").textContent = sub.name.trim().charAt(0).toUpperCase();
+            document.getElementById("walletBalanceText").textContent = sub.wallet;
+
+            // Strictly filter history to last 30 days
+            const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
+            const recentHistory = db.history
+                .filter(item => item.subId === subId && item.timestamp >= thirtyDaysAgo)
+                .sort((a, b) => b.timestamp - a.timestamp);
+
+            const listEl = document.getElementById("historyList");
+            if (recentHistory.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                        <p class="text-gray-400 text-sm font-medium">গত ৩০ দিনে কোনো রিডিম বা পেমেন্ট হিস্ট্রি নেই।</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = recentHistory.map(item => {
+                const isDebit = item.type === "debit";
+                const isMoney = item.type === "MONEY";
+                const dateStr = new Date(item.timestamp).toLocaleDateString("bn-IN", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                });
+
+                if (isDebit) {
+                    return `
+                        <div class="flex items-center justify-between p-3 rounded-2xl bg-red-50/70 border border-red-200">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-base font-bold">
+                                    ↗
+                                </div>
+                                <div>
+                                    <p class="text-gray-800 text-sm font-bold leading-tight">${item.label}</p>
+                                    <p class="text-gray-500 text-[11px] mt-0.5">পেমেন্ট ID: ${item.code} • ${dateStr}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-red-600 text-sm font-extrabold">-₹${item.amount}</p>
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase bg-red-600 text-white">পেমেন্ট</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-pink-50/50 border border-pink-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl ${isMoney ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'} flex items-center justify-center text-base">
+                                ${isMoney ? '₹' : '🎁'}
+                            </div>
+                            <div>
+                                <p class="text-gray-800 text-sm font-bold leading-tight">${item.label}</p>
+                                <p class="text-gray-500 text-[11px] mt-0.5">কোড: ${item.code} • ${dateStr}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            ${isMoney ? `<p class="text-emerald-600 text-sm font-extrabold">+₹${item.amount}</p>` : ''}
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${isMoney ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">
+                                ${isMoney ? 'রিডিম' : 'গিফট'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Allow Enter key on inputs
+        document.getElementById("voucherCodeInput").addEventListener("keydown", e => {
+            if (e.key === "Enter") handleVerifyCode();
+        });
+        document.getElementById("subscriberIdInput").addEventListener("keydown", e => {
+            if (e.key === "Enter") handleVerifySubscriber();
+        });
+    </script>
+</body>
+</html>
+```
